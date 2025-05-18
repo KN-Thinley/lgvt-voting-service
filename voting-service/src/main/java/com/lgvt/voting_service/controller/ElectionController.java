@@ -1,0 +1,43 @@
+package com.lgvt.voting_service.controller;
+
+import com.lgvt.voting_service.entity.Election;
+import com.lgvt.voting_service.service.ElectionService;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.Optional;
+
+@RestController
+@RequestMapping("/api/voting")
+public class ElectionController {
+
+  private final ElectionService electionService;
+
+  public ElectionController(ElectionService electionService) {
+    this.electionService = electionService;
+  }
+
+  @GetMapping("/{id}")
+  public ResponseEntity<Election> getElectionById(@PathVariable Long id) {
+    Optional<Election> election = electionService.getElectionById(id);
+    return election.map(ResponseEntity::ok)
+        .orElse(ResponseEntity.notFound().build());
+  }
+
+  @PostMapping
+  public ResponseEntity<Election> createElection(@RequestBody Election election) {
+    System.out.println("create election controller");
+    return ResponseEntity.ok(electionService.createElection(election));
+  }
+
+  @PutMapping("/{id}")
+  public ResponseEntity<Election> updateElection(@PathVariable Long id, @RequestBody Election election) {
+    return ResponseEntity.ok(electionService.updateElection(id, election));
+  }
+
+  @DeleteMapping("/{id}")
+  public ResponseEntity<Void> deleteElection(@PathVariable Long id) {
+    electionService.deleteElection(id);
+    return ResponseEntity.noContent().build();
+  }
+}
