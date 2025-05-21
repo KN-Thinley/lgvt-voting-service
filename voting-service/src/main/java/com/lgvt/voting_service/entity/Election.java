@@ -12,7 +12,7 @@ public class Election {
 
   @Id
   @GeneratedValue(strategy = GenerationType.IDENTITY)
-  private Long electionId;
+  private int electionId;
 
   private String name;
   private LocalDateTime startDate;

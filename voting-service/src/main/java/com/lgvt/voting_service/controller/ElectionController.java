@@ -18,7 +18,7 @@ public class ElectionController {
   }
 
   @GetMapping("/{id}")
-  public ResponseEntity<Election> getElectionById(@PathVariable Long id) {
+  public ResponseEntity<Election> getElectionById(@PathVariable int id) {
     Optional<Election> election = electionService.getElectionById(id);
     return election.map(ResponseEntity::ok)
         .orElse(ResponseEntity.notFound().build());
@@ -31,13 +31,19 @@ public class ElectionController {
   }
 
   @PutMapping("/{id}")
-  public ResponseEntity<Election> updateElection(@PathVariable Long id, @RequestBody Election election) {
+  public ResponseEntity<Election> updateElection(@PathVariable int id, @RequestBody Election election) {
     return ResponseEntity.ok(electionService.updateElection(id, election));
   }
 
   @DeleteMapping("/{id}")
-  public ResponseEntity<Void> deleteElection(@PathVariable Long id) {
+  public ResponseEntity<Void> deleteElection(@PathVariable int id) {
     electionService.deleteElection(id);
     return ResponseEntity.noContent().build();
+  }
+
+  @GetMapping("/exists/{id}")
+  public ResponseEntity<Boolean> isElectionExists(@PathVariable int id) {
+    boolean exists = electionService.isElectionExists(id);
+    return ResponseEntity.ok(exists);
   }
 }

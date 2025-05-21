@@ -18,8 +18,12 @@ public class ElectionService {
     this.userClient = userClient;
   }
 
-  public Optional<Election> getElectionById(Long id) {
+  public Optional<Election> getElectionById(int id) {
     return electionRepository.findById(id);
+  }
+
+  public boolean isElectionExists(int id) {
+    return electionRepository.existsById(id);
   }
 
   public Election createElection(Election election) {
@@ -37,7 +41,7 @@ public class ElectionService {
     return electionRepository.save(election);
   }
 
-  public Election updateElection(Long id, Election updatedElection) {
+  public Election updateElection(int id, Election updatedElection) {
     return electionRepository.findById(id)
         .map(election -> {
           election.setName(updatedElection.getName());
@@ -50,7 +54,7 @@ public class ElectionService {
         .orElseThrow(() -> new RuntimeException("Election not found"));
   }
 
-  public void deleteElection(Long id) {
+  public void deleteElection(int id) {
     electionRepository.deleteById(id);
   }
 }
