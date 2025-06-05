@@ -8,4 +8,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 public interface UserClient {
   @GetMapping("/api/auth/userexists/{id}")
   boolean isUserExists(@PathVariable("id") int id);
+
+  @GetMapping("/api/auth/exists/{id}")
+  boolean isVoterExists(@PathVariable("id") int id);
 }

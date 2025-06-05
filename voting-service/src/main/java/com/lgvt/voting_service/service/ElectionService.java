@@ -5,6 +5,7 @@ import com.lgvt.voting_service.client.UserClient;
 import com.lgvt.voting_service.dao.ElectionRepository;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
 import java.util.Optional;
 
 @Service
@@ -26,16 +27,21 @@ public class ElectionService {
     return electionRepository.existsById(id);
   }
 
-  public Election createElection(Election election) {
+  public List<Election> getAllElections() {
+    return electionRepository.findAll();
+  }
 
-    System.out.println("on create election");
+  public Optional<Election> getActiveElection() {
+    return electionRepository.findByStatus(Election.Status.ACTIVE);
+  }
+
+  public Election createElection(Election election) {
 
     boolean isUserExists = userClient.isUserExists(election.getUserId());
     if (!isUserExists) {
       throw new RuntimeException("User not found");
     }
 
-    System.out.println("User exists: " + isUserExists);
     election.setCreatedAt(java.time.LocalDateTime.now());
     election.setUpdatedAt(java.time.LocalDateTime.now());
     return electionRepository.save(election);
