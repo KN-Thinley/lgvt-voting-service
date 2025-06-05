@@ -35,7 +35,7 @@ This service accepts votes and computes live election results
    - The backend will usually be accessible at `http://localhost:8084`
 
 ## 🌐 Live Deployment
-- 🔗 [Live Site — Replace this with your actual deployed domain.](https://lgvt-user-service.onrender.com)
+- 🔗 [Live Site — Replace this with your actual deployed domain.](https://lgvt-voting-service-latest.onrender.com)
   
 ## 👥 Project Authors
 - **Kinley Norbu Thinley** – Full Stack Developer, Project Manager
