@@ -24,6 +24,9 @@ public class Vote {
   private int candidateId;
   private int voterId;
   private int ballotId;
+  private String dzongkhag;
+  private String gewog;
+  private String name;
   private LocalDateTime createdAt;
   private LocalDateTime updatedAt;
 
@@ -34,7 +37,7 @@ public class Vote {
     GUP,
     MANGMI,
     TSHOGPA,
-    THROMPOEN
+    THROMPON
   }
 
 }

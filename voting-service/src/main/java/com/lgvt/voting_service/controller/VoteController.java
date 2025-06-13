@@ -6,6 +6,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/api/voting/vote")
@@ -17,11 +18,22 @@ public class VoteController {
     this.voteService = voteService;
   }
 
-  @PostMapping
-  public ResponseEntity<Vote> castVote(@RequestBody Vote vote) {
+  // @PostMapping
+  // public ResponseEntity<Vote> castVote(@RequestBody Vote vote) {
 
-    Vote savedVote = voteService.castVote(vote);
-    return ResponseEntity.ok(savedVote);
+  // Vote savedVote = voteService.castVote(vote);
+  // return ResponseEntity.ok(savedVote);
+  // }
+
+  @PostMapping("/cast")
+  public ResponseEntity<List<Vote>> castVotes(
+      @RequestParam int electionId,
+      @RequestParam int voterId,
+      @RequestParam(required = false) Integer ballotId,
+      @RequestBody Map<String, Map<String, Object>> votesJson // <CandidateType, {candidate info}>
+  ) {
+    List<Vote> saved = voteService.castVotes(electionId, voterId, ballotId, votesJson);
+    return ResponseEntity.ok(saved);
   }
 
   @GetMapping
@@ -55,6 +67,18 @@ public class VoteController {
   @GetMapping("/voter/{voterId}")
   public ResponseEntity<List<Vote>> getVotesByVoterId(@PathVariable int voterId) {
     return ResponseEntity.ok(voteService.getVotesByVoterId(voterId));
+  }
+
+  @GetMapping("/count/candidate/{id}")
+  public ResponseEntity<Integer> getVoteCountByCandidate(@PathVariable int id) {
+    int count = voteService.getVoteCountByCandidateId(id);
+    return ResponseEntity.ok(count);
+  }
+
+  @GetMapping("/exists/voter/{voterId}")
+  public ResponseEntity<Boolean> existsByVoterId(@PathVariable int voterId) {
+    boolean exists = voteService.existsByVoterId(voterId);
+    return ResponseEntity.ok(exists);
   }
 
 }

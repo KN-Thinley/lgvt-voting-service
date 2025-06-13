@@ -11,4 +11,11 @@ public interface VoteRepository extends JpaRepository<Vote, Integer> {
   List<Vote> findByElectionId(int electionId);
 
   List<Vote> findByVoterId(int voterId);
+
+  int countByCandidateId(int candidateId);
+
+  boolean existsByElectionIdAndVoterIdAndCandidateType(
+      int electionId, int voterId, Vote.CandidateType candidateType);
+
+  boolean existsByVoterId(int voterId);
 }

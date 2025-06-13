@@ -26,7 +26,8 @@ public class SecurityConfig {
                 "/api/voting/create",
                 "/api/voting/delete/{id}", "/api/voting/get/{id}", "/api/voting/get/all")
             .hasAuthority("SUPER_ADMIN")
-            .requestMatchers("/api/voting/active", "/api/voting/exists/{id}", "/api/voting/vote/**", "/api/voting/vote")
+            .requestMatchers("/api/voting/active", "/api/voting/exists/{id}", "/api/voting/vote/**", "/api/voting/vote",
+                "/api/voting/evm-votes/**", "/api/voting/demographics/**")
             .permitAll()
             .anyRequest().authenticated());
     http.addFilterBefore(jwtAuthenticationFilter,
