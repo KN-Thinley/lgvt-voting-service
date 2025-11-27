@@ -1119,9 +1119,9 @@ This is a Spring Data JPA projection interface. Instead of returning full entiti
 spring.application.name=voting-service
 
 # Database configuration
-spring.datasource.url=jdbc:postgresql://ep-red-dream-a186usbt-pooler.ap-southeast-1.aws.neon.tech/voting?sslmode=require
-spring.datasource.username=voting_owner
-spring.datasource.password=npg_vgqPmc7RH8XM
+spring.datasource.url=jdbc:postgresql://<your-database-host>/<database-name>?sslmode=require
+spring.datasource.username=<your-database-username>
+spring.datasource.password=<your-database-password>
 spring.datasource.driver-class-name=org.postgresql.Driver
 
 # JPA/Hibernate configuration
@@ -1179,7 +1179,7 @@ WORKDIR /app
 COPY target/voting-service-0.0.1-SNAPSHOT.jar app.jar
 
 # Expose the application's port
-EXPOSE 8081
+EXPOSE 8084
 
 # Run the application
 ENTRYPOINT ["java", "-jar", "app.jar"]
@@ -1200,8 +1200,8 @@ ENTRYPOINT ["java", "-jar", "app.jar"]
 - Copies the compiled JAR file from your local machine into the container
 - The JAR must be built with Maven before running Docker build
 
-**`EXPOSE 8081`**:
-- Documents that the container listens on port 8081
+**`EXPOSE 8084`**:
+- Documents that the container listens on port 8084 (matching the server.port in application.properties)
 - This does not actually publish the port; you still need `-p` when running the container
 
 **`ENTRYPOINT ["java", "-jar", "app.jar"]`**:
